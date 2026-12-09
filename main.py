@@ -15,6 +15,8 @@ def load_joke() -> str:
     text = (HERE / "entry.txt").read_text(encoding="utf-8").strip()
     if not text or "\n" in text:
         raise SystemExit("entry.txt must hold one non-empty line")
+    if len(text) > 200:
+        raise SystemExit("entry exceeds the 200-character cap")
     return text
 
 
